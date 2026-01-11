@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>COMMAND CENTER 11.0 | LIFESTYLE & BUSINESS</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+        :root {
+            --bg: #121212;
+            --sidebar: #1a1a1a;
+            --card: #222;
+            --text: #e0e0e0;
+            --accent: #0d6efd;
+
+            /* Colores */
+            --gemini: #88a4e6;   
+            --chatgpt: #10a37f;  
+            --gmail: #ea4335;
+            --outlook: #0078d4;
+            --whatsapp: #25d366;
+            --ucnl: #6a1b9a;
+            --office: #d83b01; 
+            --linkedin: #0a66c2;
+            --hotmart: #f04e23;
+            --vix: #ff4500;
+            --teams: #464EB8;
+            --radio: #00A651;
+            --tv: #E50914;
+            --github: #ffffff;
+
+            /* REDES SOCIALES */
+            --insta: #E1306C;
+            --fb: #1877F2;
+            --tiktok: #EE1D52; /* Rosa TikTok para resaltar */
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            height: 100vh;
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            overflow: hidden;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            background: var(--sidebar);
+            border-right: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+            overflow-y: auto;
+            gap: 10px;
+        }
+
+        h2 { 
+            font-size: 1.2rem; text-align: center; margin: 5px 0 10px 0; 
+            color: #fff; border-bottom: 2px solid #333; padding-bottom: 10px;
+        }
+
+        /* Buscador Config */
+        .search-area {
+            background: #000; padding: 10px; border-radius: 6px; border: 1px solid #444;
+        }
+        .search-area label { font-size: 0.7rem; color: #888; text-transform: uppercase; display: block; margin-bottom: 5px;}
+        .job-input {
+            width: 100%; background: #333; border: 1px solid #555; color: white; padding: 8px; border-radius: 4px; box-sizing: border-box;
+        }
+
+        /* Títulos */
+        .sec-title {
+            font-size: 0.75rem; font-weight: bold; color: #aaa; text-transform: uppercase;
+            border-bottom: 1px solid #333; padding-bottom: 4px; margin-top: 15px;
+        }
+
+        /* Botones */
+        .btn {
+            display: flex; align-items: center; width: 100%; padding: 10px;
+            border: none; border-radius: 6px; cursor: pointer; text-align: left;
+            font-size: 0.9rem; color: white; transition: 0.2s; text-decoration: none; font-weight: 500;
+            background: #2b2b2b; margin-bottom: 2px;
+        }
+        .btn:hover { filter: brightness(1.2); transform: translateX(3px); background: #333; }
+        .btn span { margin-right: 12px; font-size: 1.1rem; width: 25px; text-align: center; }
+
+        /* Estilos Personalizados */
+        .b-gemini { border-left: 4px solid var(--gemini); background: linear-gradient(90deg, #1f2a40 0%, #2b2b2b 100%); }
+        .b-gpt { border-left: 4px solid var(--chatgpt); }
+        .b-gmail { border-left: 4px solid var(--gmail); }
+        .b-outlook { border-left: 4px solid var(--outlook); }
+        .b-whats { border-left: 4px solid var(--whatsapp); }
+        .b-ucnl { border-left: 4px solid var(--ucnl); }
+        .b-off { border-left: 4px solid var(--office); } 
+        .b-hot { border-left: 4px solid var(--hotmart); }
+        .b-vix { border-left: 4px solid var(--vix); }
+        .b-std { border-left: 4px solid #fff; } 
+        .b-job { border-left: 4px solid var(--linkedin); }
+        .b-teams { border-left: 4px solid var(--teams); }
+        .b-radio { border-left: 4px solid var(--radio); }
+        .b-tv { border-left: 4px solid var(--tv); }
+        .b-git { border-left: 4px solid var(--github); }
+
+        /* ESTILOS REDES SOCIALES */
+        .b-insta { border-left: 4px solid var(--insta); }
+        .b-fb { border-left: 4px solid var(--fb); }
+        .b-tik { border-left: 4px solid var(--tiktok); }
+
+
+        /* --- DASHBOARD --- */
+        .main { padding: 30px; overflow-y: auto; }
+        .panel { background: var(--card); padding: 25px; border-radius: 10px; border: 1px solid #333; }
+
+        /* CRM */
+        .crm-grid {
+            display: grid; grid-template-columns: 2fr 2fr 1fr 1fr 0.5fr; gap: 10px; margin-bottom: 20px;
+        }
+        input, select { 
+            padding: 10px; background: #2c2c2c; border: 1px solid #444; color: white; border-radius: 4px;
+        }
+        .btn-save { background: var(--accent); color: white; border: none; font-weight: bold; cursor: pointer; border-radius: 4px; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th { text-align: left; padding: 12px; color: #888; border-bottom: 1px solid #444; }
+        td { padding: 12px; border-bottom: 1px solid #333; }
+
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>CENTRO DE COMANDO</h2>
+
+        <div class="search-area">
+            <label>🎯 OBJETIVO (PUESTO):</label>
+            <input type="text" id="targetJob" class="job-input" placeholder="Ej: Docente..." onkeyup="saveConfig()">
+        </div>
+
+        <div class="sec-title">🧠 SUPER INTELIGENCIA</div>
+        <button class="btn b-gemini" onclick="go('https://gemini.google.com/')">
+            <span>✨</span> Gemini (Google)
+        </button>
+        <button class="btn b-gpt" onclick="go('https://chatgpt.com/')">
+            <span>🤖</span> ChatGPT
+        </button>
+
+        <div class="sec-title">📧 COMUNICACIÓN</div>
+        <button class="btn b-gmail" onclick="go('https://mail.google.com/')">
+            <span>📧</span> Gmail
+        </button>
+        <button class="btn b-outlook" onclick="go('https://outlook.live.com/')">
+            <span>📨</span> Outlook / Hotmail
+        </button>
+        <button class="btn b-whats" onclick="go('https://web.whatsapp.com/')">
+            <span>💬</span> WhatsApp Web
+        </button>
+
+        <div class="sec-title">📱 REDES SOCIALES</div>
+        <button class="btn b-insta" onclick="go('https://www.instagram.com/')">
+            <span>📸</span> Instagram
+        </button>
+        <button class="btn b-fb" onclick="go('https://www.facebook.com/')">
+            <span>📘</span> Facebook
+        </button>
+        <button class="btn b-tik" onclick="go('https://www.tiktok.com/')">
+            <span>🎵</span> TikTok
+        </button>
+
+        <div class="sec-title">🎓 EDUCACIÓN & NEGOCIOS</div>
+        
+        <button class="btn b-ucnl" onclick="go('http://maestria.ucnl.edu.mx/')">
+            <span>🎓</span> Plataforma UCNL
+        </button>
+        
+        <button class="btn b-off" onclick="go('https://m365.cloud.microsoft/chat/?fromcode=cmmiadtp424&origindomain=Office&auth=2')">
+            <span>📝</span> Microsoft 365 (Office)
+        </button>
+        
+        <button class="btn b-teams" onclick="go('https://teams.microsoft.com/')">
+            <span>🤝</span> Microsoft Teams
+        </button>
+        
+        <button class="btn b-git" onclick="go('https://github.com/')">
+            <span>🐙</span> GitHub
+        </button>
+
+        <button class="btn b-hot" onclick="go('https://app.hotmart.com/')">
+            <span>🔥</span> Hotmart
+        </button>
+        
+        <button class="btn b-std" onclick="go('https://drive.google.com/')"><span>☁️</span> Google Drive</button>
+        <button class="btn b-std" onclick="go('https://www.ilovepdf.com/es')"><span>📄</span> iLovePDF</button>
+        <button class="btn b-std" onclick="go('https://zoom.us/join')"><span>🎥</span> Zoom</button>
+
+        <div class="sec-title">💼 VACANTES (MTY)</div>
+        <button class="btn b-job" onclick="searchJob('linkedin')"><span>🔵</span> LinkedIn</button>
+        <button class="btn b-job" onclick="searchJob('computrabajo')"><span>🟠</span> CompuTrabajo</button>
+        <button class="btn b-job" onclick="searchJob('occ')"><span>🔴</span> OCC Mundial</button>
+        <button class="btn b-job" onclick="searchJob('indeed')"><span>🔵</span> Indeed</button>
+        <button class="btn b-job" onclick="searchJob('glassdoor')"><span>🟢</span> Glassdoor</button>
+
+        <div class="sec-title">🍿 ENTRETENIMIENTO</div>
+        
+        <button class="btn b-radio" onclick="go('http://radio.garden')">
+            <span>🌍</span> Radio Garden
+        </button>
+        <button class="btn b-tv" onclick="go('https://photocall.tv')">
+            <span>📺</span> TV Garden
+        </button>
+
+        <button class="btn b-vix" onclick="go('https://vix.com/es-es/ondemand')">
+            <span>📺</span> ViX
+        </button>
+        <button class="btn b-std" onclick="go('https://www.google.com/search?q=cuevana+3')"><span>🎬</span> Cuevana</button>
+        <button class="btn b-std" onclick="go('https://www.youtube.com/')"><span>▶</span> YouTube</button>
+        <button class="btn b-std" onclick="go('https://open.spotify.com/')"><span>🎵</span> Spotify</button>
+
+    </div>
+
+    <div class="main">
+        <div class="panel">
+            <h3 style="margin-top:0;">📂 BITÁCORA PERSONAL</h3>
+            
+            <div class="crm-grid">
+                <input type="text" id="inComp" placeholder="Empresa / Materia">
+                <input type="text" id="inRole" placeholder="Puesto / Tarea">
+                <input type="date" id="inDate">
+                <select id="inStat">
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="Enviado">Enviado (CV)</option>
+                    <option value="Entrevista">Entrevista</option>
+                    <option value="Finalizado">Aprobado / Oferta</option>
+                    <option value="Rechazado">Rechazado</option>
+                </select>
+                <button class="btn-save" onclick="addJob()">GUARDAR</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr><th>EMPRESA / MATERIA</th><th>DETALLE</th><th>FECHA</th><th>ESTADO</th><th></th></tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const jobInput = document.getElementById('targetJob');
+        jobInput.value = localStorage.getItem('hub_config_v11') || "";
+        document.getElementById('inDate').valueAsDate = new Date();
+
+        function saveConfig() { localStorage.setItem('hub_config_v11', jobInput.value); }
+        function go(url) { window.open(url, '_blank'); }
+
+        function searchJob(platform) {
+            const job = jobInput.value.trim();
+            if(!job) { alert("⚠️ Escribe el puesto arriba primero."); return; }
+            
+            const q = job.replace(/\s+/g, '+');
+            const d = job.replace(/\s+/g, '-');
+            let url = "";
+
+            if(platform === 'linkedin') url = `https://www.linkedin.com/jobs/search?keywords=${q}&location=Monterrey%2C%20Nuevo%20Le%C3%B3n&f_TPR=r604800`;
+            if(platform === 'computrabajo') url = `https://mx.computrabajo.com/trabajo-de-${d}-en-monterrey`;
+            if(platform === 'occ') url = `https://www.occ.com.mx/empleos/de-${d}/en-nuevo-leon/`;
+            if(platform === 'indeed') url = `https://mx.indeed.com/jobs?q=${q}&l=Monterrey%2C+N.+L.&fromage=7`;
+            if(platform === 'glassdoor') url = `https://www.glassdoor.com.mx/Job/jobs.htm?sc.keyword=${q}&locT=C&locId=4366606&locKeyword=Monterrey`;
+
+            go(url);
+        }
+
+        let db = JSON.parse(localStorage.getItem('hub_db_v11')) || [];
+        renderTable();
+
+        function addJob() {
+            const c = document.getElementById('inComp').value;
+            const r = document.getElementById('inRole').value;
+            const d = document.getElementById('inDate').value;
+            const s = document.getElementById('inStat').value;
+            if(!c || !r) return;
+            db.push({ id: Date.now(), c, r, d, s });
+            saveDB();
+            document.getElementById('inComp').value = ""; document.getElementById('inRole').value = "";
+        }
+
+        function saveDB() { localStorage.setItem('hub_db_v11', JSON.stringify(db)); renderTable(); }
+        function deleteJob(id) { if(confirm("¿Eliminar?")) { db = db.filter(x => x.id !== id); saveDB(); }}
+        
+        function updateStat(id, val) {
+            const idx = db.findIndex(x => x.id === id);
+            if(idx !== -1) { db[idx].s = val; saveDB(); }
+        }
+
+        function renderTable() {
+            const t = document.getElementById('tableBody');
+            t.innerHTML = "";
+            db.forEach(i => {
+                let color = "#fff";
+                if(i.s === 'Entrevista') color = "#ffc107";
+                if(i.s === 'Finalizado') color = "#00ff00";
+                if(i.s === 'Rechazado') color = "#ff4444";
+                if(i.s === 'Pendiente') color = "#0d6efd";
+
+                t.innerHTML += `
+                    <tr>
+                        <td style="font-weight:bold;">${i.c}</td>
+                        <td>${i.r}</td>
+                        <td>${i.d}</td>
+                        <td>
+                            <select onchange="updateStat(${i.id}, this.value)" style="background:#222; color:${color}; border:none;">
+                                <option value="Pendiente" ${i.s==='Pendiente'?'selected':''}>Pendiente</option>
+                                <option value="Enviado" ${i.s==='Enviado'?'selected':''}>Enviado</option>
+                                <option value="Entrevista" ${i.s==='Entrevista'?'selected':''}>Entrevista</option>
+                                <option value="Finalizado" ${i.s==='Finalizado'?'selected':''}>Finalizado</option>
+                                <option value="Rechazado" ${i.s==='Rechazado'?'selected':''}>Rechazado</option>
+                            </select>
+                        </td>
+                        <td><button onclick="deleteJob(${i.id})" style="border:none; background:transparent; cursor:pointer;">❌</button></td>
+                    </tr>`;
+            });
+        }
+    </script>
+</body>
+</html>
