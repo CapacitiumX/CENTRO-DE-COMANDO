@@ -2,37 +2,17 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>COMMAND CENTER 11.0 | LIFESTYLE & BUSINESS</title>
+    <title>COMMAND CENTER 28.0 | FINAL</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+    
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
 
         :root {
             --bg: #121212;
-            --sidebar: #1a1a1a;
-            --card: #222;
+            --card-bg: #1e1e1e;
             --text: #e0e0e0;
-            --accent: #0d6efd;
-
-            /* Colores */
-            --gemini: #88a4e6;   
-            --chatgpt: #10a37f;  
-            --gmail: #ea4335;
-            --outlook: #0078d4;
-            --whatsapp: #25d366;
-            --ucnl: #6a1b9a;
-            --office: #d83b01; 
-            --linkedin: #0a66c2;
-            --hotmart: #f04e23;
-            --vix: #ff4500;
-            --teams: #464EB8;
-            --radio: #00A651;
-            --tv: #E50914;
-            --github: #ffffff;
-
-            /* REDES SOCIALES */
-            --insta: #E1306C;
-            --fb: #1877F2;
-            --tiktok: #EE1D52; /* Rosa TikTok para resaltar */
+            --accent: #0d6efd; 
         }
 
         body {
@@ -40,287 +20,348 @@
             background-color: var(--bg);
             color: var(--text);
             margin: 0;
-            height: 100vh;
-            display: grid;
-            grid-template-columns: 340px 1fr;
-            overflow: hidden;
+            padding: 0;
+            min-height: 100vh;
         }
 
-        /* --- SIDEBAR --- */
-        .sidebar {
-            background: var(--sidebar);
-            border-right: 1px solid #333;
-            display: flex;
-            flex-direction: column;
-            padding: 15px;
-            overflow-y: auto;
-            gap: 10px;
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px 20px;
         }
 
-        h2 { 
-            font-size: 1.2rem; text-align: center; margin: 5px 0 10px 0; 
-            color: #fff; border-bottom: 2px solid #333; padding-bottom: 10px;
+        h1, h2 { text-align: center; color: white; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #888; margin-bottom: 40px; font-size: 0.9rem; }
+
+        /* BUSCADOR */
+        .search-hero {
+            background: #252525; padding: 20px; border-radius: 12px;
+            text-align: center; margin-bottom: 40px; border: 1px solid #333;
+        }
+        .hero-input {
+            width: 100%; max-width: 600px; padding: 15px; font-size: 1.2rem;
+            background: #111; border: 2px solid #444; color: white;
+            border-radius: 8px; text-align: center; transition: 0.3s;
+        }
+        .hero-input:focus { border-color: var(--accent); outline: none; }
+
+        /* SECCIONES */
+        .section-header {
+            border-bottom: 1px solid #333; margin: 50px 0 20px 0;
+            padding-bottom: 10px; color: #888; font-size: 1.1rem;
+            text-transform: uppercase; font-weight: bold; letter-spacing: 1px;
         }
 
-        /* Buscador Config */
-        .search-area {
-            background: #000; padding: 10px; border-radius: 6px; border: 1px solid #444;
-        }
-        .search-area label { font-size: 0.7rem; color: #888; text-transform: uppercase; display: block; margin-bottom: 5px;}
-        .job-input {
-            width: 100%; background: #333; border: 1px solid #555; color: white; padding: 8px; border-radius: 4px; box-sizing: border-box;
+        /* GRID */
+        .app-grid {
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); 
+            gap: 15px;
         }
 
-        /* Títulos */
-        .sec-title {
-            font-size: 0.75rem; font-weight: bold; color: #aaa; text-transform: uppercase;
-            border-bottom: 1px solid #333; padding-bottom: 4px; margin-top: 15px;
+        .app-card {
+            background: var(--card-bg); border: 1px solid #333; border-radius: 12px;
+            padding: 15px 5px; text-align: center; cursor: pointer;
+            transition: all 0.2s ease; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; height: 110px;
+            color: var(--text); position: relative; overflow: hidden;
+            border-top: 3px solid #555;
+            text-decoration: none;
         }
+        .app-card:hover { transform: translateY(-5px); background: #2a2a2a; border-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        .app-card .icon { font-size: 1.8rem; margin-bottom: 8px; }
+        .app-card .title { font-size: 0.8rem; font-weight: 500; line-height: 1.2; }
 
-        /* Botones */
-        .btn {
-            display: flex; align-items: center; width: 100%; padding: 10px;
-            border: none; border-radius: 6px; cursor: pointer; text-align: left;
-            font-size: 0.9rem; color: white; transition: 0.2s; text-decoration: none; font-weight: 500;
-            background: #2b2b2b; margin-bottom: 2px;
+        /* VISTAS */
+        .app-view { display: none; padding-top: 20px; animation: fadeIn 0.3s; }
+        .app-view.active { display: block; }
+        .btn-back {
+            background: #333; color: white; padding: 10px 25px; border-radius: 30px;
+            border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px;
+            margin-bottom: 20px; font-weight: bold;
         }
-        .btn:hover { filter: brightness(1.2); transform: translateX(3px); background: #333; }
-        .btn span { margin-right: 12px; font-size: 1.1rem; width: 25px; text-align: center; }
+        .btn-back:hover { background: #555; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-        /* Estilos Personalizados */
-        .b-gemini { border-left: 4px solid var(--gemini); background: linear-gradient(90deg, #1f2a40 0%, #2b2b2b 100%); }
-        .b-gpt { border-left: 4px solid var(--chatgpt); }
-        .b-gmail { border-left: 4px solid var(--gmail); }
-        .b-outlook { border-left: 4px solid var(--outlook); }
-        .b-whats { border-left: 4px solid var(--whatsapp); }
-        .b-ucnl { border-left: 4px solid var(--ucnl); }
-        .b-off { border-left: 4px solid var(--office); } 
-        .b-hot { border-left: 4px solid var(--hotmart); }
-        .b-vix { border-left: 4px solid var(--vix); }
-        .b-std { border-left: 4px solid #fff; } 
-        .b-job { border-left: 4px solid var(--linkedin); }
-        .b-teams { border-left: 4px solid var(--teams); }
-        .b-radio { border-left: 4px solid var(--radio); }
-        .b-tv { border-left: 4px solid var(--tv); }
-        .b-git { border-left: 4px solid var(--github); }
-
-        /* ESTILOS REDES SOCIALES */
-        .b-insta { border-left: 4px solid var(--insta); }
-        .b-fb { border-left: 4px solid var(--fb); }
-        .b-tik { border-left: 4px solid var(--tiktok); }
-
-
-        /* --- DASHBOARD --- */
-        .main { padding: 30px; overflow-y: auto; }
-        .panel { background: var(--card); padding: 25px; border-radius: 10px; border: 1px solid #333; }
-
-        /* CRM */
-        .crm-grid {
-            display: grid; grid-template-columns: 2fr 2fr 1fr 1fr 0.5fr; gap: 10px; margin-bottom: 20px;
+        /* ESTILOS FACTURA */
+        .logo-section { display: flex; justify-content: center; margin-bottom: 40px; }
+        .logo-area {
+            width: 120px; height: 120px; border-radius: 50%; border: 2px dashed #555;
+            display: flex; align-items: center; justify-content: center; overflow: hidden;
+            background-color: #000; cursor: pointer;
         }
+        .logo-area img { width: 100%; height: 100%; object-fit: cover; display: none; }
+        #logoInput { display: none; }
+
+        .data-section { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-bottom: 40px; }
+        .box { background: #1a1a1a; padding: 25px; border-radius: 8px; border: 1px solid #333; }
+        
         input, select { 
-            padding: 10px; background: #2c2c2c; border: 1px solid #444; color: white; border-radius: 4px;
+            width: 100%; padding: 12px 10px; background: #252525; border: 1px solid #444; 
+            color: white; border-radius: 5px; margin-bottom: 15px; box-sizing: border-box; 
         }
-        .btn-save { background: var(--accent); color: white; border: none; font-weight: bold; cursor: pointer; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 15px 10px; border-bottom: 1px solid #333; text-align: left; }
+        th { color: #888; font-size: 0.9rem; text-transform: uppercase; }
+        .btn-action { width: 100%; padding: 15px; background: var(--accent); color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 1.1rem; margin-top: 20px;}
 
-        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-        th { text-align: left; padding: 12px; color: #888; border-bottom: 1px solid #444; }
-        td { padding: 12px; border-bottom: 1px solid #333; }
-
+        /* IMPRESIÓN LIMPIA */
+        @media print {
+            @page { margin: 0; size: auto; }
+            body { margin: 3cm !important; background: white !important; color: black !important; -webkit-print-color-adjust: exact; }
+            body * { visibility: hidden; }
+            #view-factura, #view-factura * { visibility: visible; }
+            #view-factura { position: absolute; left: 0; top: 0; width: 100%; }
+            .btn-back, .btn-action, .print-hidden, #logoText { display: none !important; }
+            .box { border: none !important; padding: 0 !important; background: transparent !important; margin-bottom: 0 !important; }
+            .logo-area { border: none !important; }
+            input { border: none !important; background: transparent !important; padding: 5px 0 !important; margin-bottom: 8px !important; color: black !important; font-family: 'Helvetica', sans-serif; font-size: 12pt; width: 100%; border-bottom: 1px solid #eee !important; }
+            h3 { color: black !important; border-bottom: 2px solid black; padding-bottom: 5px; margin-bottom: 15px; font-size: 14pt; }
+            ::placeholder { color: transparent; }
+            th { color: black !important; border-bottom: 2px solid black !important; font-weight: bold; }
+            td { color: black !important; border-bottom: 1px solid #ccc !important; }
+        }
     </style>
 </head>
 <body>
 
-    <div class="sidebar">
-        <h2>CENTRO DE COMANDO</h2>
+    <div class="container">
 
-        <div class="search-area">
-            <label>🎯 OBJETIVO (PUESTO):</label>
-            <input type="text" id="targetJob" class="job-input" placeholder="Ej: Docente..." onkeyup="saveConfig()">
-        </div>
-
-        <div class="sec-title">🧠 SUPER INTELIGENCIA</div>
-        <button class="btn b-gemini" onclick="go('https://gemini.google.com/')">
-            <span>✨</span> Gemini (Google)
-        </button>
-        <button class="btn b-gpt" onclick="go('https://chatgpt.com/')">
-            <span>🤖</span> ChatGPT
-        </button>
-
-        <div class="sec-title">📧 COMUNICACIÓN</div>
-        <button class="btn b-gmail" onclick="go('https://mail.google.com/')">
-            <span>📧</span> Gmail
-        </button>
-        <button class="btn b-outlook" onclick="go('https://outlook.live.com/')">
-            <span>📨</span> Outlook / Hotmail
-        </button>
-        <button class="btn b-whats" onclick="go('https://web.whatsapp.com/')">
-            <span>💬</span> WhatsApp Web
-        </button>
-
-        <div class="sec-title">📱 REDES SOCIALES</div>
-        <button class="btn b-insta" onclick="go('https://www.instagram.com/')">
-            <span>📸</span> Instagram
-        </button>
-        <button class="btn b-fb" onclick="go('https://www.facebook.com/')">
-            <span>📘</span> Facebook
-        </button>
-        <button class="btn b-tik" onclick="go('https://www.tiktok.com/')">
-            <span>🎵</span> TikTok
-        </button>
-
-        <div class="sec-title">🎓 EDUCACIÓN & NEGOCIOS</div>
-        
-        <button class="btn b-ucnl" onclick="go('http://maestria.ucnl.edu.mx/')">
-            <span>🎓</span> Plataforma UCNL
-        </button>
-        
-        <button class="btn b-off" onclick="go('https://m365.cloud.microsoft/chat/?fromcode=cmmiadtp424&origindomain=Office&auth=2')">
-            <span>📝</span> Microsoft 365 (Office)
-        </button>
-        
-        <button class="btn b-teams" onclick="go('https://teams.microsoft.com/')">
-            <span>🤝</span> Microsoft Teams
-        </button>
-        
-        <button class="btn b-git" onclick="go('https://github.com/')">
-            <span>🐙</span> GitHub
-        </button>
-
-        <button class="btn b-hot" onclick="go('https://app.hotmart.com/')">
-            <span>🔥</span> Hotmart
-        </button>
-        
-        <button class="btn b-std" onclick="go('https://drive.google.com/')"><span>☁️</span> Google Drive</button>
-        <button class="btn b-std" onclick="go('https://www.ilovepdf.com/es')"><span>📄</span> iLovePDF</button>
-        <button class="btn b-std" onclick="go('https://zoom.us/join')"><span>🎥</span> Zoom</button>
-
-        <div class="sec-title">💼 VACANTES (MTY)</div>
-        <button class="btn b-job" onclick="searchJob('linkedin')"><span>🔵</span> LinkedIn</button>
-        <button class="btn b-job" onclick="searchJob('computrabajo')"><span>🟠</span> CompuTrabajo</button>
-        <button class="btn b-job" onclick="searchJob('occ')"><span>🔴</span> OCC Mundial</button>
-        <button class="btn b-job" onclick="searchJob('indeed')"><span>🔵</span> Indeed</button>
-        <button class="btn b-job" onclick="searchJob('glassdoor')"><span>🟢</span> Glassdoor</button>
-
-        <div class="sec-title">🍿 ENTRETENIMIENTO</div>
-        
-        <button class="btn b-radio" onclick="go('http://radio.garden')">
-            <span>🌍</span> Radio Garden
-        </button>
-        <button class="btn b-tv" onclick="go('https://photocall.tv')">
-            <span>📺</span> TV Garden
-        </button>
-
-        <button class="btn b-vix" onclick="go('https://vix.com/es-es/ondemand')">
-            <span>📺</span> ViX
-        </button>
-        <button class="btn b-std" onclick="go('https://www.google.com/search?q=cuevana+3')"><span>🎬</span> Cuevana</button>
-        <button class="btn b-std" onclick="go('https://www.youtube.com/')"><span>▶</span> YouTube</button>
-        <button class="btn b-std" onclick="go('https://open.spotify.com/')"><span>🎵</span> Spotify</button>
-
-    </div>
-
-    <div class="main">
-        <div class="panel">
-            <h3 style="margin-top:0;">📂 BITÁCORA PERSONAL</h3>
+        <div id="main-menu" class="app-view active">
             
-            <div class="crm-grid">
-                <input type="text" id="inComp" placeholder="Empresa / Materia">
-                <input type="text" id="inRole" placeholder="Puesto / Tarea">
-                <input type="date" id="inDate">
-                <select id="inStat">
-                    <option value="Pendiente">Pendiente</option>
-                    <option value="Enviado">Enviado (CV)</option>
-                    <option value="Entrevista">Entrevista</option>
-                    <option value="Finalizado">Aprobado / Oferta</option>
-                    <option value="Rechazado">Rechazado</option>
-                </select>
-                <button class="btn-save" onclick="addJob()">GUARDAR</button>
+            <h1>COMMAND CENTER 28.0</h1>
+            <div class="subtitle">Suite Completa de Aplicaciones</div>
+
+            <div class="search-hero">
+                <label>🎯 Busca tu próximo empleo:</label>
+                <input type="text" id="targetJob" class="hero-input" placeholder="Ej. Docente, Abogado..." onkeyup="saveConfig()">
             </div>
 
-            <table>
-                <thead>
-                    <tr><th>EMPRESA / MATERIA</th><th>DETALLE</th><th>FECHA</th><th>ESTADO</th><th></th></tr>
-                </thead>
-                <tbody id="tableBody"></tbody>
-            </table>
+            <div class="section-header">🔧 Utilidades</div>
+            <div class="app-grid">
+                <div class="app-card" onclick="openView('view-factura')" style="border-top-color: white;"><div class="icon">📑</div><div class="title">Facturador</div></div>
+                <div class="app-card" onclick="openView('view-crm')" style="border-top-color: white;"><div class="icon">📂</div><div class="title">CRM</div></div>
+            </div>
+
+            <div class="section-header">🌐 Navegadores</div>
+            <div class="app-grid">
+                <div class="app-card" onclick="go('https://www.google.com/')" style="border-top-color: #4285F4;"><div class="icon">⚪</div><div class="title">Chrome</div></div>
+                <div class="app-card" onclick="go('https://search.brave.com/')" style="border-top-color: #FB542B;"><div class="icon">🦁</div><div class="title">Brave</div></div>
+                <div class="app-card" onclick="go('https://www.mozilla.org/')" style="border-top-color: #FF7139;"><div class="icon">🦊</div><div class="title">Firefox</div></div>
+            </div>
+
+            <div class="section-header">☁️ Oficina & Correo</div>
+            <div class="app-grid">
+                <div class="app-card" onclick="go('https://m365.cloud.microsoft/')" style="border-top-color: #D83B01;"><div class="icon">📝</div><div class="title">Office 365</div></div>
+                <div class="app-card" onclick="go('https://mail.google.com/')" style="border-top-color: #EA4335;"><div class="icon">📧</div><div class="title">Gmail</div></div>
+                <div class="app-card" onclick="go('https://outlook.live.com/')" style="border-top-color: #0078D4;"><div class="icon">📨</div><div class="title">Outlook</div></div>
+                <div class="app-card" onclick="go('https://github.com/')" style="border-top-color: #ffffff;"><div class="icon">🐙</div><div class="title">GitHub</div></div>
+                
+                <div class="app-card" onclick="go('https://onedrive.live.com/')" style="border-top-color: #0078D4;"><div class="icon">☁️</div><div class="title">OneDrive</div></div>
+                <div class="app-card" onclick="go('https://www.dropbox.com/')" style="border-top-color: #0061FF;"><div class="icon">📦</div><div class="title">Dropbox</div></div>
+                <div class="app-card" onclick="go('https://trello.com/')" style="border-top-color: #0079BF;"><div class="icon">📋</div><div class="title">Trello</div></div>
+                <div class="app-card" onclick="go('https://asana.com/')" style="border-top-color: #F06A6A;"><div class="icon">✅</div><div class="title">Asana</div></div>
+                <div class="app-card" onclick="go('https://www.avg.com/')" style="border-top-color: #79C753;"><div class="icon">🛡️</div><div class="title">AVG</div></div>
+                <div class="app-card" onclick="go('https://safety.google/authentication/')" style="border-top-color: #4285F4;"><div class="icon">🔐</div><div class="title">Authenticator</div></div>
+                <div class="app-card" onclick="go('https://teams.microsoft.com/')" style="border-top-color: #464EB8;"><div class="icon">🤝</div><div class="title">Teams</div></div>
+                <div class="app-card" onclick="go('https://zoom.us/join')" style="border-top-color: #2D8CFF;"><div class="icon">🎥</div><div class="title">Zoom</div></div>
+            </div>
+
+            <div class="section-header">💸 Finanzas & Pagos</div>
+            <div class="app-grid">
+                <div class="app-card" onclick="go('https://nu.com.mx/')" style="border-top-color: #820AD1;"><div class="icon">🟣</div><div class="title">Nu</div></div>
+                <div class="app-card" onclick="go('https://www.mercadopago.com.mx/')" style="border-top-color: #009EE3;"><div class="icon">🤝</div><div class="title">Mercado Pago</div></div>
+                <div class="app-card" onclick="go('https://www.paypal.com/')" style="border-top-color: #003087;"><div class="icon">🅿️</div><div class="title">PayPal</div></div>
+                <div class="app-card" onclick="go('https://www.plata.com/')" style="border-top-color: #A0A0A0;"><div class="icon">💳</div><div class="title">Plata</div></div>
+                <div class="app-card" onclick="go('https://web.didiglobal.com/mx/didi-card/')" style="border-top-color: #F56B23;"><div class="icon">🟧</div><div class="title">DiDi Card</div></div>
+            </div>
+
+            <div class="section-header">🏛️ Servicios & Trámites</div>
+            <div class="app-grid">
+                <div class="app-card" onclick="go('http://www.imss.gob.mx/imssdigital')" style="border-top-color: #13322B;"><div class="icon">🏥</div><div class="title">IMSS Digital</div></div>
+                <div class="app-card" onclick="go('https://app.cfe.mx/')" style="border-top-color: #2F855A;"><div class="icon">⚡</div><div class="title">CFE</div></div>
+                <div class="app-card" onclick="go('https://www.sadm.gob.mx/')" style="border-top-color: #3182CE;"><div class="icon">💧</div><div class="title">Agua y Drenaje</div></div>
+                <div class="app-card" onclick="go('https://www.att.com.mx/mi-att')" style="border-top-color: #009FDB;"><div class="icon">📱</div><div class="title">Mi AT&T</div></div>
+                <div class="app-card" onclick="go('https://moovitapp.com/')" style="border-top-color: #F25F5C;"><div class="icon">🚌</div><div class="title">Moovit</div></div>
+                <div class="app-card" onclick="go('https://www.waze.com/')" style="border-top-color: #33CCFF;"><div class="icon">🚗</div><div class="title">Waze</div></div>
+            </div>
+
+            <div class="section-header">🎨 Edición & Fotos</div>
+            <div class="app-grid">
+                <div class="app-card" onclick="go('https://www.capcut.com/')" style="border-top-color: #000;"><div class="icon">🎬</div><div class="title">CapCut</div></div>
+                <div class="app-card" onclick="go('https://filmora.wondershare.net/')" style="border-top-color: #36CFC9;"><div class="icon">🎞️</div><div class="title">Filmora</div></div>
+                <div class="app-card" onclick="go('https://photos.google.com/')" style="border-top-color: #FBBC05;"><div class="icon">🖼️</div><div class="title">Google Fotos</div></div>
+                <div class="app-card" onclick="go('https://remini.ai/')" style="border-top-color: #EA2F2F;"><div class="icon">🔴</div><div class="title">Remini</div></div>
+                <div class="app-card" onclick="go('https://www.canva.com/')" style="border-top-color: #00C4CC;"><div class="icon">🖌️</div><div class="title">Canva</div></div>
+            </div>
+
+            <div class="section-header">🍿 Entretenimiento</div>
+            <div class="app-grid">
+                <div class="app-card" onclick="go('https://www.youtube.com/')" style="border-top-color: #ff0000;"><div class="icon">▶</div><div class="title">YouTube</div></div>
+                <div class="app-card" onclick="go('https://cuevana3.eu/')" style="border-top-color: #2E86DE;"><div class="icon">🎬</div><div class="title">Cuevana</div></div>
+                <div class="app-card" onclick="go('https://www.paramountplus.com/')" style="border-top-color: #0064FF;"><div class="icon">🏔️</div><div class="title">Paramount</div></div>
+                <div class="app-card" onclick="go('https://www.xbox.com/play')" style="border-top-color: #107C10;"><div class="icon">🎮</div><div class="title">Fortnite</div></div>
+                <div class="app-card" onclick="go('https://www.espn.com.mx/')" style="border-top-color: #CC0000;"><div class="icon">🏀</div><div class="title">ESPN</div></div>
+                <div class="app-card" onclick="go('https://www.shazam.com/')" style="border-top-color: #0088FF;"><div class="icon">🌀</div><div class="title">Shazam</div></div>
+                <div class="app-card" onclick="go('https://www.twitch.tv/')" style="border-top-color: #9146FF;"><div class="icon">👾</div><div class="title">Twitch</div></div>
+            </div>
+
+            <div class="section-header">🛍️ Compras & App</div>
+            <div class="app-grid">
+                <div class="app-card" onclick="go('https://www.mercadolibre.com.mx/')" style="border-top-color: #FFE600;"><div class="icon">📦</div><div class="title">MercadoLibre</div></div>
+                <div class="app-card" onclick="go('https://www.temu.com/')" style="border-top-color: #FB7701;"><div class="icon">🟧</div><div class="title">Temu</div></div>
+                <div class="app-card" onclick="go('https://www.ubereats.com/')" style="border-top-color: #06C167;"><div class="icon">🍔</div><div class="title">Uber Eats</div></div>
+            </div>
+
+            <div class="section-header">💬 Social</div>
+            <div class="app-grid">
+                <div class="app-card" onclick="go('https://www.facebook.com/')" style="border-top-color: #1877F2;"><div class="icon">📘</div><div class="title">Facebook</div></div>
+                <div class="app-card" onclick="go('https://www.messenger.com/')" style="border-top-color: #00B2FF;"><div class="icon">💬</div><div class="title">Messenger</div></div>
+                <div class="app-card" onclick="go('https://web.whatsapp.com/')" style="border-top-color: #25d366;"><div class="icon">🟢</div><div class="title">WhatsApp</div></div>
+                <div class="app-card" onclick="go('https://www.snapchat.com/')" style="border-top-color: #FFFC00;"><div class="icon">👻</div><div class="title">Snapchat</div></div>
+                <div class="app-card" onclick="go('https://www.pinterest.com/')" style="border-top-color: #E60023;"><div class="icon">📌</div><div class="title">Pinterest</div></div>
+                <div class="app-card" onclick="go('https://espanol.yahoo.com/')" style="border-top-color: #410093;"><div class="icon">🟣</div><div class="title">Yahoo</div></div>
+                <div class="app-card" onclick="go('https://tinder.com/')" style="border-top-color: #FE3C72;"><div class="icon">🔥</div><div class="title">Tinder</div></div>
+            </div>
+
+            <div class="section-header">🎓 Educación</div>
+            <div class="app-grid">
+                <div class="app-card" onclick="go('http://maestria.ucnl.edu.mx/')" style="border-top-color: #6a1b9a;"><div class="icon">🎓</div><div class="title">UCNL</div></div>
+                <div class="app-card" onclick="go('https://es.duolingo.com/')" style="border-top-color: #58CC02;"><div class="icon">🦉</div><div class="title">Duolingo</div></div>
+                <div class="app-card" onclick="go('https://www.memrise.com/')" style="border-top-color: #FEA402;"><div class="icon">🧠</div><div class="title">Memrise</div></div>
+                <div class="app-card" onclick="go('https://voxy.com/')" style="border-top-color: #FF6600;"><div class="icon">📙</div><div class="title">Voxy</div></div>
+                <div class="app-card" onclick="go('https://www.itranslate.com/')" style="border-top-color: #2E86DE;"><div class="icon">🌐</div><div class="title">iTranslate</div></div>
+                <div class="app-card" onclick="go('https://youglish.com/')" style="border-top-color: #E74C3C;"><div class="icon">🗣️</div><div class="title">Youglish</div></div>
+                <div class="app-card" onclick="go('https://www.google.com/search?q=Banana+Pro')" style="border-top-color: #F1C40F;"><div class="icon">🍌</div><div class="title">Banana Pro</div></div>
+            </div>
+
+            <div class="section-header">🧠 IA</div>
+            <div class="app-grid">
+                <div class="app-card" onclick="go('https://chatgpt.com/')" style="border-top-color: #10a37f;"><div class="icon">🤖</div><div class="title">ChatGPT</div></div>
+                <div class="app-card" onclick="go('https://gemini.google.com/')" style="border-top-color: #88a4e6;"><div class="icon">✨</div><div class="title">Gemini</div></div>
+                <div class="app-card" onclick="go('https://grok.x.ai/')" style="border-top-color: #333;"><div class="icon">⬛</div><div class="title">Grok</div></div>
+            </div>
+
+            <div class="section-header">💼 Empleo</div>
+            <div class="app-grid">
+                <div class="app-card" onclick="searchJob('linkedin')" style="border-top-color: #0a66c2;"><div class="icon">🔵</div><div class="title">LinkedIn</div></div>
+                <div class="app-card" onclick="searchJob('computrabajo')" style="border-top-color: #f39c12;"><div class="icon">🟠</div><div class="title">CompuTrabajo</div></div>
+                <div class="app-card" onclick="searchJob('occ')" style="border-top-color: #e74c3c;"><div class="icon">🔴</div><div class="title">OCC</div></div>
+                <div class="app-card" onclick="searchJob('indeed')" style="border-top-color: #2980b9;"><div class="icon">🔹</div><div class="title">Indeed</div></div>
+                <div class="app-card" onclick="searchJob('glassdoor')" style="border-top-color: #27ae60;"><div class="icon">🟢</div><div class="title">Glassdoor</div></div>
+            </div>
+
+            <br><br>
         </div>
+
+        <div id="view-factura" class="app-view">
+            <button class="btn-back" onclick="openView('main-menu')">🏠 Volver al Menú</button>
+            <h2 class="print-hidden">Generador de Documentos</h2>
+            
+            <div class="logo-section">
+                <div class="logo-area" onclick="document.getElementById('logoInput').click()">
+                    <img id="logoPreview" src="" alt="Logo">
+                    <span id="logoText" class="print-hidden">Subir Logo</span>
+                </div>
+                <input type="file" id="logoInput" accept="image/*" onchange="loadLogo(event)">
+            </div>
+
+            <div class="data-section">
+                <div class="box">
+                    <h3>Emisor</h3>
+                    <input type="text" id="emiName" placeholder="Tu Nombre / Empresa" onkeyup="saveInv()">
+                    <input type="text" id="emiRFC" placeholder="RFC" onkeyup="saveInv()">
+                    <input type="text" id="emiContact" placeholder="Contacto" onkeyup="saveInv()">
+                </div>
+
+                <div class="box">
+                    <h3>Cliente</h3>
+                    <input type="text" id="cliName" placeholder="Nombre Cliente" onkeyup="saveInv()">
+                    <input type="text" id="cliDir" placeholder="Dirección" onkeyup="saveInv()">
+                    <input type="date" id="docDate" onchange="saveInv()">
+                </div>
+            </div>
+            
+            <div class="box">
+                <h3 class="print-hidden">Conceptos</h3>
+                <table>
+                    <thead><tr><th>Descripción</th><th>Precio</th><th>Cant.</th><th>Total</th></tr></thead>
+                    <tbody>
+                        <tr><td><input type="text" id="it1" placeholder="..." onkeyup="saveInv()"></td><td><input type="number" id="pr1" placeholder="0.00" onkeyup="saveInv()"></td><td><input type="number" id="qt1" value="1" onkeyup="saveInv()"></td><td>--</td></tr>
+                        <tr><td><input type="text" id="it2" placeholder="..." onkeyup="saveInv()"></td><td><input type="number" id="pr2" placeholder="0.00" onkeyup="saveInv()"></td><td><input type="number" id="qt2" value="1" onkeyup="saveInv()"></td><td>--</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <button class="btn-action" onclick="window.print()">🖨️ IMPRIMIR DOCUMENTO</button>
+        </div>
+
+        <div id="view-crm" class="app-view">
+            <button class="btn-back" onclick="openView('main-menu')">🏠 Volver al Menú</button>
+            <h2>CRM</h2>
+            <div class="box" style="display:flex; gap:10px;">
+                <input type="text" id="crmComp" placeholder="Empresa...">
+                <input type="text" id="crmRole" placeholder="Puesto...">
+                <button class="btn-action" style="width:100px; margin-top:0;" onclick="addCrm()">➕</button>
+            </div>
+            <div class="box">
+                <table><tbody id="crmBody"></tbody></table>
+            </div>
+        </div>
+
     </div>
 
     <script>
-        const jobInput = document.getElementById('targetJob');
-        jobInput.value = localStorage.getItem('hub_config_v11') || "";
-        document.getElementById('inDate').valueAsDate = new Date();
-
-        function saveConfig() { localStorage.setItem('hub_config_v11', jobInput.value); }
+        function openView(id) {
+            document.querySelectorAll('.app-view').forEach(el => el.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
         function go(url) { window.open(url, '_blank'); }
 
-        function searchJob(platform) {
-            const job = jobInput.value.trim();
-            if(!job) { alert("⚠️ Escribe el puesto arriba primero."); return; }
-            
-            const q = job.replace(/\s+/g, '+');
-            const d = job.replace(/\s+/g, '-');
-            let url = "";
-
-            if(platform === 'linkedin') url = `https://www.linkedin.com/jobs/search?keywords=${q}&location=Monterrey%2C%20Nuevo%20Le%C3%B3n&f_TPR=r604800`;
-            if(platform === 'computrabajo') url = `https://mx.computrabajo.com/trabajo-de-${d}-en-monterrey`;
-            if(platform === 'occ') url = `https://www.occ.com.mx/empleos/de-${d}/en-nuevo-leon/`;
-            if(platform === 'indeed') url = `https://mx.indeed.com/jobs?q=${q}&l=Monterrey%2C+N.+L.&fromage=7`;
-            if(platform === 'glassdoor') url = `https://www.glassdoor.com.mx/Job/jobs.htm?sc.keyword=${q}&locT=C&locId=4366606&locKeyword=Monterrey`;
-
-            go(url);
+        function loadLogo(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById('logoPreview');
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+                    document.getElementById('logoText').style.display = 'none';
+                }
+                reader.readAsDataURL(file);
+            }
         }
 
-        let db = JSON.parse(localStorage.getItem('hub_db_v11')) || [];
-        renderTable();
+        const fIds = ['emiName','emiRFC','emiContact','cliName','cliDir','docDate','it1','pr1','qt1','it2','pr2','qt2'];
+        fIds.forEach(id => { const v = localStorage.getItem('inv_'+id); if(v) document.getElementById(id).value = v; });
+        function saveInv() { fIds.forEach(id => localStorage.setItem('inv_'+id, document.getElementById(id).value)); }
+        if(!document.getElementById('docDate').value) document.getElementById('docDate').valueAsDate = new Date();
 
-        function addJob() {
-            const c = document.getElementById('inComp').value;
-            const r = document.getElementById('inRole').value;
-            const d = document.getElementById('inDate').value;
-            const s = document.getElementById('inStat').value;
-            if(!c || !r) return;
-            db.push({ id: Date.now(), c, r, d, s });
-            saveDB();
-            document.getElementById('inComp').value = ""; document.getElementById('inRole').value = "";
+        let db = JSON.parse(localStorage.getItem('hub_crm_28')) || [];
+        renderCrm();
+        function addCrm() {
+            const c=document.getElementById('crmComp').value, r=document.getElementById('crmRole').value;
+            if(c&&r) { db.push({id:Date.now(),c,r}); localStorage.setItem('hub_crm_28',JSON.stringify(db)); renderCrm(); }
         }
+        function renderCrm() {
+            const t = document.getElementById('crmBody'); t.innerHTML="";
+            db.forEach(x => t.innerHTML += `<tr><td>${x.c}</td><td>${x.r}</td><td><button onclick="delCrm(${x.id})">❌</button></td></tr>`);
+        }
+        function delCrm(id) { db=db.filter(x=>x.id!==id); localStorage.setItem('hub_crm_28',JSON.stringify(db)); renderCrm(); }
 
-        function saveDB() { localStorage.setItem('hub_db_v11', JSON.stringify(db)); renderTable(); }
-        function deleteJob(id) { if(confirm("¿Eliminar?")) { db = db.filter(x => x.id !== id); saveDB(); }}
+        const jInput = document.getElementById('targetJob');
+        jInput.value = localStorage.getItem('hub_job_28') || "";
+        function saveConfig() { localStorage.setItem('hub_job_28', jInput.value); }
         
-        function updateStat(id, val) {
-            const idx = db.findIndex(x => x.id === id);
-            if(idx !== -1) { db[idx].s = val; saveDB(); }
-        }
-
-        function renderTable() {
-            const t = document.getElementById('tableBody');
-            t.innerHTML = "";
-            db.forEach(i => {
-                let color = "#fff";
-                if(i.s === 'Entrevista') color = "#ffc107";
-                if(i.s === 'Finalizado') color = "#00ff00";
-                if(i.s === 'Rechazado') color = "#ff4444";
-                if(i.s === 'Pendiente') color = "#0d6efd";
-
-                t.innerHTML += `
-                    <tr>
-                        <td style="font-weight:bold;">${i.c}</td>
-                        <td>${i.r}</td>
-                        <td>${i.d}</td>
-                        <td>
-                            <select onchange="updateStat(${i.id}, this.value)" style="background:#222; color:${color}; border:none;">
-                                <option value="Pendiente" ${i.s==='Pendiente'?'selected':''}>Pendiente</option>
-                                <option value="Enviado" ${i.s==='Enviado'?'selected':''}>Enviado</option>
-                                <option value="Entrevista" ${i.s==='Entrevista'?'selected':''}>Entrevista</option>
-                                <option value="Finalizado" ${i.s==='Finalizado'?'selected':''}>Finalizado</option>
-                                <option value="Rechazado" ${i.s==='Rechazado'?'selected':''}>Rechazado</option>
-                            </select>
-                        </td>
-                        <td><button onclick="deleteJob(${i.id})" style="border:none; background:transparent; cursor:pointer;">❌</button></td>
-                    </tr>`;
-            });
+        function searchJob(plat) {
+            const v = jInput.value.trim();
+            const q = v.replace(/\s+/g,'+'), d=v.replace(/\s+/g,'-');
+            let u='';
+            if(plat==='linkedin') u = v ? `https://www.linkedin.com/jobs/search?keywords=${q}&location=Monterrey` : 'https://www.linkedin.com/jobs';
+            if(plat==='computrabajo') u = v ? `https://mx.computrabajo.com/trabajo-de-${d}-en-monterrey` : 'https://mx.computrabajo.com/';
+            if(plat==='occ') u = v ? `https://www.occ.com.mx/empleos/de-${d}/en-nuevo-leon/` : 'https://www.occ.com.mx/';
+            if(plat==='indeed') u = v ? `https://mx.indeed.com/jobs?q=${q}&l=Monterrey` : 'https://mx.indeed.com/';
+            if(plat==='glassdoor') u = v ? `https://www.glassdoor.com.mx/Job/jobs.htm?sc.keyword=${q}&locT=C&locId=4366606&locKeyword=Monterrey` : 'https://www.glassdoor.com.mx/';
+            window.open(u, '_blank');
         }
     </script>
 </body>
